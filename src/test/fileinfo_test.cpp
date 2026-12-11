@@ -98,4 +98,22 @@ TEST_F(FileInfoTest, freshCanonicalFileInfo) {
     EXPECT_FALSE(fileInfo.resolveCanonicalLocation().isEmpty());
 }
 
+TEST_F(FileInfoTest, isRootSubCanonicalLocation) {
+    EXPECT_TRUE(FileInfo::isRootSubCanonicalLocation(
+            QStringLiteral("/music"), QStringLiteral("/music")));
+    EXPECT_TRUE(FileInfo::isRootSubCanonicalLocation(
+            QStringLiteral("/music"), QStringLiteral("/music/house")));
+    EXPECT_FALSE(FileInfo::isRootSubCanonicalLocation(
+            QStringLiteral("/music"), QStringLiteral("/musicbox")));
+    EXPECT_FALSE(FileInfo::isRootSubCanonicalLocation(
+            QStringLiteral("/music/house"), QStringLiteral("/music")));
+
+    EXPECT_TRUE(FileInfo::isRootSubCanonicalLocation(
+            QStringLiteral("/"), QStringLiteral("/")));
+    EXPECT_TRUE(FileInfo::isRootSubCanonicalLocation(
+            QStringLiteral("/"), QStringLiteral("/music")));
+    EXPECT_FALSE(FileInfo::isRootSubCanonicalLocation(
+            QStringLiteral("/music"), QStringLiteral("/")));
+}
+
 } // namespace mixxx

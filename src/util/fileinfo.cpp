@@ -17,7 +17,9 @@ bool FileInfo::isRootSubCanonicalLocation(
     if (subCanonicalLocation.size() < rootCanonicalLocation.size()) {
         return false;
     }
+    // a root like "/" or "C:/" already ends with the separator
     if (subCanonicalLocation.size() > rootCanonicalLocation.size() &&
+            !rootCanonicalLocation.endsWith(QChar('/')) &&
             subCanonicalLocation[rootCanonicalLocation.size()] != QChar('/')) {
         return false;
     }
