@@ -260,6 +260,15 @@ void EffectSlot::loadEffectFromPreset(const EffectPresetPointer pPreset) {
 
 void EffectSlot::loadEffectWithDefaults(const EffectManifestPointer pManifest) {
     EffectPresetPointer pPreset = m_pPresetManager->getDefaultPreset(pManifest);
+    if (pManifest && !pPreset) {
+        // Default presets only exist for effects the backends offer. This one
+        // can still come from effects.xml, e.g. an LV2 plugin that isn't valid
+        // anymore. See #11290
+        qWarning() << this << m_group << "Not loading effect" << pManifest->id()
+                   << "because it has no default preset";
+        loadEffectInner(nullptr, nullptr, false);
+        return;
+    }
     loadEffectInner(pManifest, pPreset, false);
 }
 
